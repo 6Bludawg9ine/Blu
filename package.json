@@ -1,0 +1,14 @@
+{
+  "name": "blu",
+  "version": "1.0.0",
+  "description": "Blu Sentinel — KolossalCrypt0 Package 1 of 1. Proprietary, UNLICENSED.",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Michael L. Beall (olliesahoot)",
+  "scripts": {
+    "test": "node -e \"console.log('Blu: no test suite yet — landing page and Terms only.')\""
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
