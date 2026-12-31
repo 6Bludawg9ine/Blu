@@ -26,6 +26,34 @@
   <span class="badge blue">Rosetta Ready</span>
   <p>Owner: Michael L. Beall — olliesahoot / bludawg / olliez-makn-dough-boi / OlliezChain</p>
   <p><a href="TERMS-OF-SERVICE.md">Terms of Service</a></p>
+  <section style="text-align:left; margin-top:1.5rem; line-height:1.55;">
+    <h2 style="font-size:1.15rem;">What Blu Sentinel does</h2>
+    <p>KolossalCrypt0 is a 1-of-1 deployment pipeline: one key holder, one pipeline,
+    one Rosetta endpoint. Contracts are deployed through a CREATE2 factory with
+    caller-bound salt scoping, so the deployment address is predicted, bound to the
+    caller, and confirmed before anything is signed. The fee is bound up front and
+    paid only after the transaction successfully completes — never before, never on failure.</p>
+    <h2 style="font-size:1.15rem;">How it combats bots</h2>
+    <p>Bots steal transaction data by watching for a pending transaction, copying its
+    payload, and racing a clone ahead of it — front-running the original and burying it.
+    Blu Sentinel is built against that:</p>
+    <ul>
+      <li><strong>Caller-bound salts.</strong> The scoped salt is derived from the caller
+      (One_Beall hash-dash derivation), so a copied payload deployed by anyone else
+      lands at a different address. The clone cannot take the original's place.</li>
+      <li><strong>Stop-and-print review.</strong> Combine is build-only. The exact payload,
+      predicted address, and fee are printed for the key holder to confirm before any
+      explicit submit. Nothing auto-submits, nothing signs blind.</li>
+      <li><strong>Checksum envelopes.</strong> Every payload is wrapped with a timestamp and
+      SHA-256 checksum (bludawg), so altered or replayed data does not verify.</li>
+      <li><strong>Authority levels.</strong> None, subscriber, operator, owner — challenge
+      is view-only, and only the owner holds the key. 1-of-1.</li>
+      <li><strong>Fee after success.</strong> Because payment settles only on confirmed
+      completion, a bot that buries or replaces a transaction collects nothing.</li>
+    </ul>
+    <p>The original transaction stays the original: predicted address, bound caller,
+    verified payload, confirmed before submit.</p>
+  </section>
   <p class="sub">Built from filth. Rolling into 2027.</p>
 </main>
 </body>
